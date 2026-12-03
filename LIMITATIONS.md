@@ -7,7 +7,7 @@
 
 ## 1. Hardware & Memory Envelope Constraints
 
-* **VRAM / Unified Memory Floor:** Running a 123B parameter model (`Q4_K_M` quantization) alongside a 32k+ token context window requires **~85–96 GB of dedicated memory** on Node 03 alone. Consumer GPUs with 24 GB VRAM cannot host Tier 3 without aggressive tensor-parallel splitting over high-speed interconnects (`Thunderbolt 5` / `NVLink` / `10GbE+`).
+* **VRAM / Unified Memory Floor:** Running a 123B parameter model (`Q4_K_M` quantization) alongside a 32k+ token context window requires **~96–112 GB of dedicated memory (including 32k+ KV-cache overhead; 128+ GB recommended for Q4_K_M)** on Node 03 alone. Consumer GPUs with 24 GB VRAM cannot host Tier 3 without aggressive tensor-parallel splitting over high-speed interconnects (`Thunderbolt 5` / `NVLink` / `10GbE+`).
 * **Sequential Latency:** Because Tier 1, Tier 2, and Tier 3 execute sequentially with RAG retrieval steps, a 100-page contract audit takes **minutes, not seconds**. This architecture is designed for deep asynchronous auditing, not real-time conversational chat.
 
 ---

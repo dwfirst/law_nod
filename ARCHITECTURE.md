@@ -13,20 +13,20 @@ The hardware layer uses a three-node local Ethernet/Thunderbolt mesh (`[COTS]`) 
 | :--- | :--- | :--- | :--- |
 | **Node 01: Core & Storage** | Mac mini M4 Pro (64 GB RAM) or x86_64 + 24 GB VRAM | `n8n` Orchestrator, **Qdrant** Vector DB, Quarantine Buffer, **Tier 1 Agent (14B–32B)** | LAN + Scheduled Airlock Uplink |
 | **Node 02: Audit Engine** | Mac Studio / Mac mini M4 Max (128 GB RAM) or Dual RTX 3090/4090 (48 GB VRAM) | **Tier 2 Agent: Counter-Analyst / Auditor (70B–72B)** + Cross-Encoder Reranker | Strict LAN Only (No WAN gateway) |
-| **Node 03: Red-Team Heavy** | Mac Studio (192 GB RAM) or Multi-GPU Server (96+ GB VRAM) | **Tier 3 Agent: Adversarial Inquisitor (120B–128B)** | Strict LAN Only (No WAN gateway) |
+| **Node 03: Red-Team Heavy** | Mac Studio (192 GB RAM) or Multi-GPU Server (128+ GB VRAM) | **Tier 3 Agent: Adversarial Inquisitor (120B–128B)** | Strict LAN Only (No WAN gateway) |
 
 ---
 
 ## 2. Logical Cognitive Pipeline (Sequential Verification Chain)
 
-Unlike naive single-prompt wrappers, every input document passes through a deterministic four-stage pipeline orchestrated by `n8n`:
+Unlike naive single-prompt wrappers, every input document passes through a deterministic four-stage pipeline orchestrated by `n8n` (adapting the adversarial debate topology of `cascade` / Cascade-PIE):
 
 ```text
 [Client Document] ──► (1) Tier 1: Parser (32B) ──► Structured Claims & Clauses
                                                             │
 [Qdrant Vector DB] ◄──(RAG Retrieval)──► (2) Tier 2: Counter-Analyst (70B) ──► Contradictions & Statute Match
                                                             │
-[Qdrant Vector DB] ◄──(RAG Retrieval)──► (3) Tier 3: Inquisitor (123B) ──────► Exploits, Loopholes & Stress-Test
+[Qdrant Vector DB] ◄──(RAG Retrieval)──► (3) Tier 3: Inquisitor (120B–128B) ──────► Exploits, Loopholes & Stress-Test
                                                             │
                                           (4) Deterministic Citation Gate ───► [Final Audit Dossier]
 ```
