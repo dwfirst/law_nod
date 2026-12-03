@@ -1,0 +1,16 @@
+﻿# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local LLM weights & vector snapshots (never commit large binaries or client data)
+*.gguf
+*.bin
+*.safetensors
+*.tar
+*.tar.gz
+qdrant_storage/
+quarantine_buffer/
+client_cases/
+.env
