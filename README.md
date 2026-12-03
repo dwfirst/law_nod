@@ -12,7 +12,7 @@
 
 ## Core Thesis
 
-Cloud-based frontier LLMs present confidentiality breaches and RLHF false-positive refusals during adversarial analysis. **LAW-NOD** resolves this via a local, container-orchestrated cluster (`Docker + GGUF`) running an abliterated model trio grounded in a local **Qdrant** vector database behind an **Airlock Window**.
+Cloud-based frontier LLMs present confidentiality breaches and RLHF false-positive refusals during adversarial analysis. **LAW-NOD** resolves this via a local, container-orchestrated cluster (`Docker + GGUF`) running an abliterated model trio grounded in a local **Qdrant** vector database behind a **Firecracker MicroVM Airlock**, scaling from **Boutique Desk Nodes** to **Enterprise On-Premise Racks**.
 
 ---
 
