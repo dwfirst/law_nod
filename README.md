@@ -36,4 +36,4 @@ Cloud-based frontier LLMs present confidentiality breaches and RLHF false-positi
 
 ## License
 
-Copyright © 2026 **Dwane Kimbrough** (`dwfirst`). Licensed under **CC BY-NC-SA 4.0**. Commercial use requires a separate agreement via GitHub (`https://github.com`).
+Copyright © 2026 **Dwane Kimbrough** (`dwfirst`). Licensed under **CC BY-NC-SA 4.0**. Commercial use requires a separate agreement via GitHub (`https://github.com/dwfirst`).
