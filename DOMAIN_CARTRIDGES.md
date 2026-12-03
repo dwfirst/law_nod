@@ -18,7 +18,7 @@ Every profession-specific deployment package is standardized as a self-contained
 | File / Artifact | Format | Functional Scope |
 | :--- | :--- | :--- |
 | **`01_qdrant_snapshot.tar`** | Qdrant Collection Snapshot | Pre-indexed dense + sparse (BM25) vector database containing authoritative statutes, clinical guidelines, or accounting standards. |
-| **`02_trio_prompts.yaml`** | YAML Configuration | Role-specific system prompts and output schemas for **Tier 1 (Parser)**, **Tier 2 (Counter-Analyst)**, and **Tier 3 (Red-Team Inquisitor)**. |
+| **`02_trio_prompts.yaml`** | YAML Configuration | Role-specific system prompts, output schemas, and **Mandatory Omission Checklists** (structural silence rules) for **Tier 1 (Parser)**, **Tier 2 (Counter-Analyst)**, and **Tier 3 (Red-Team Inquisitor)**. |
 | **`03_scout_whitelist.json`** | JSON Manifest | Strict allowlist of official domains, RSS/API endpoints, and cryptographic/schema signatures for nightly Airlock ingestion. |
 | **`04_quarantine_rules.yaml`** | YAML Policy | Domain-specific validation rules used by Tier 2 Auditor to accept or reject incoming updates before promoting them to production Qdrant. |
 

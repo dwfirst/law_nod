@@ -24,7 +24,7 @@ Unlike naive single-prompt wrappers, every input document passes through a deter
 ```text
 [Client Document] ──► (1) Tier 1: Parser (32B) ──► Structured Claims & Clauses
                                                             │
-[Qdrant Vector DB] ◄──(RAG Retrieval)──► (2) Tier 2: Counter-Analyst (70B) ──► Contradictions & Statute Match
+[Qdrant Vector DB] ◄──(RAG Retrieval)──► (2) Tier 2: Counter-Analyst (70B) ──► Contradictions, Statute Match & Omission Matrix
                                                             │
 [Qdrant Vector DB] ◄──(RAG Retrieval)──► (3) Tier 3: Inquisitor (120B–128B) ──────► Exploits, Loopholes & Stress-Test
                                                             │
@@ -35,7 +35,7 @@ Unlike naive single-prompt wrappers, every input document passes through a deter
 * **Network Scout (`[COTS]` scraper/API worker):** Runs exclusively on Node 01 during the scheduled nightly Airlock Window. Fetches updates from whitelisted official portals into the isolated Quarantine Buffer. Never touches client case files.
 * **Agent 1 — Primary Filter & Parser (`14B–32B Abliterated`):** Ingests raw PDFs, transcripts, and messy correspondence. Strips formatting noise, extracts entities, timelines, and obligations without triggering corporate safety refusals on sensitive criminal, tax, or clinical terms.
 * **Agent 2 — Counter-Analyst & Auditor (`70B–72B Abliterated`):** Performs dual duty:
-  1. **Case Audit:** Cross-checks extracted clauses against internal document consistency (catching Clause 1 vs. Clause 99 collisions) and Qdrant primary sources.
+  1. **Case Audit:** cross-checks extracted clauses against internal document consistency (catching Clause 1 vs. Clause 99 collisions), Qdrant primary sources, and a **Domain Omission Matrix** (detecting structural silence where critical statutory protections are omitted).
   2. **Quarantine Judge:** Validates nightly data fetched by the Network Scout against official statutory schemas before allowing promotion to production Qdrant collections.
 * **Agent 3 — Red-Team Inquisitor (`120B–128B Abliterated`):** Operates in adversarial simulation mode. Actively attempts to legally, financially, or procedurally "break" the document, uncovering grey zones, hostile takeover vectors, or diagnostic blind spots.
 

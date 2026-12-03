@@ -14,7 +14,7 @@ A static offline database decays as statutes and clinical guidelines change, yet
    * Node 01's external NIC is disabled at the OS/switch level (`[COTS]` managed VLAN or physical relay) during all client document processing.
 2. **Scheduled Airlock Window (02:00–03:00 Local Time):**
    * Client ingestion queues are locked and encrypted at rest (`LUKS` / `FileVault`).
-   * Only the **Network Scout** container on Node 01 is granted egress to a strict DNS/IP whitelist (e.g., official government legal gazettes, WHO/clinical registries).
+   * A disposable, stateless **Firecracker MicroVM** on Node 01 spins up with zero mounted client volumes and is granted egress to a strict DNS/IP whitelist (e.g., official government legal gazettes, WHO/clinical registries).
    * **Zero Client Context Exposure:** Outbound requests contain only static feed URLs or document hashes—never search queries derived from client files.
 
 ---
@@ -36,7 +36,7 @@ All external documents fetched during the Airlock Window land in an isolated **Q
                                                      │
                              ┌───────────────────────┴───────────────────────┐
                              ▼                                               ▼
-                 [REJECT & LOG ALERT]                            [PROMOTE TO PROD QDRANT]
+                 [REJECT & LOG ALERT]                            [UNIDIRECTIONAL DIODE PROMOTION TO PROD QDRANT]
 ```
 
 * **Poisoned Source Defense:** If an external feed injects a fabricated amendment or unverified news article lacking official registry metadata or structural consistency, Tier 2 Auditor rejects the batch and flags an integrity alert.
@@ -48,7 +48,7 @@ All external documents fetched during the Airlock Window land in an isolated **Q
 ### Why Abliteration (Refusal-Vector Orthogonalization)
 Standard RLHF safety layers optimize for consumer chat safety, causing severe **false-positive refusals** when professionals analyze criminal defense evidence, tax optimization structures, hostile M&A takeovers, or psychiatric trauma records.
 * **Engineering Rule:** Models must undergo surgical **orthogonalized abliteration** (removing only the refusal direction in residual stream activations) rather than crude fine-tuning that degrades reasoning benchmarks.
-* **Approved Model Classes:**
+* **Reasoning Regression Gate & Approved Model Classes: Every abliterated checkpoint must pass a deterministic logic/coding regression benchmark against its base weights (<=1.5% variance) prior to deployment.**
   * Tier 1: `Qwen 2.5 / 3 32B Instruct-Abliterated`
   * Tier 2: `Llama 3.3 70B / Qwen 72B Instruct-Abliterated`
   * Tier 3: `Mistral Large 123B Instruct-Abliterated`
